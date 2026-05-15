@@ -44,6 +44,7 @@ const createTables = async () => {
       INSERT INTO competencias (nombre, categoria) VALUES 
       ('C++', 'Lenguaje de Programación'),
       ('Python', 'Lenguaje de Programación'),
+      ('Java', 'Lenguaje de Programación'),
       ('SQL', 'Base de Datos'),
       ('Trabajo en Equipo', 'Habilidad Blanda')
       ON CONFLICT DO NOTHING;

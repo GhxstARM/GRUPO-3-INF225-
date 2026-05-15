@@ -2,13 +2,19 @@ const express = require('express');
 const pool = require('./db'); // Importar la conexión
 const app = express();
 const port = 3000;
-const postulacionesRoutes = require('./src/routes/postulaciones');
+
+// 1. Importamos todas las rutas (agregamos la de auth)
 const competenciasRoutes = require('./src/routes/competencias');
+const authRoutes = require('./src/routes/auth'); // <-- NUEVA RUTA
+const postulacionesRoutes = require('./src/routes/postulaciones');
 
+// 2. Middlewares (configuraciones generales)
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static('public')); // Esto servirá para que React pueda mostrarse después
 
+// 3. Definición de las APIs
 app.use('/api/competencias', competenciasRoutes);
+app.use('/api/auth', authRoutes); // <-- CONECTAMOS LA NUEVA RUTA DE LOGIN/REGISTRO
 
 
 // Ruta de prueba que guarda un mensaje en la base de datos
@@ -53,11 +59,13 @@ app.use('/api/competencias', competenciasRoutes);
 //  }
 //});
 
+// Ruta base de bienvenida
 app.get('/', (req, res) => {
   res.send('¡Bienvenido! Este es el levantamiento de proyecto del grupo 5, procederemos a trabajar con el sistema de practicas del DI.');
 });
 
-//app.use('/api/postulaciones', postulacionesRoutes);
+// Las rutas de postulaciones las dejamos como las tenías por ahora
+// app.use('/api/postulaciones', postulacionesRoutes);
 
 app.listen(port, () => {
   console.log(`App corriendo en http://localhost:${port}`);
