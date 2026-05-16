@@ -21,19 +21,18 @@ export default function Login() {
       const data = await response.json();
 
       if (response.ok) {
-        // Guardamos los datos del usuario en el navegador (Local Storage)
-        localStorage.setItem('usuario', JSON.stringify(data.usuario));
         
-        // Redirección inteligente
+        localStorage.setItem('usuario', JSON.stringify(data.usuario));
+  
+        
         if (data.usuario.perfil_configurado === false) {
-          navigate('/configurar-perfil');
+          navigate('/configurar-perfil'); 
         } else {
-          alert('¡Bienvenido de vuelta! Tu perfil ya está configurado.');
-          // Aquí en el futuro lo mandarás al panel principal de ofertas
+          navigate('/perfil'); 
+          }
+        } else {
+          alert(data.error);
         }
-      } else {
-        alert(data.error);
-      }
     } catch (error) {
       console.error('Error:', error);
     }

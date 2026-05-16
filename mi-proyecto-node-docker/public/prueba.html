@@ -36,17 +36,17 @@
             consola.innerText = "Cargando...";
 
             try {
-                // Hacemos el POST hacia la ruta que creaste
+                
                 const respuesta = await fetch('/api/postulaciones/postular', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ id_estudiante: id_est, id_oferta: id_ofer })
                 });
 
-                // Leemos lo que nos respondió tu controlador
+                
                 const datos = await respuesta.json();
                 
-                // Lo mostramos en pantalla con un formato bonito
+    
                 consola.innerText = JSON.stringify(datos, null, 2);
 
             } catch (error) {

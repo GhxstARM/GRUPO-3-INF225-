@@ -1,11 +1,13 @@
 const express = require('express');
 const router = express.Router();
-const { obtenerCompetencias, guardarCompetenciasEstudiante } = require('../controllers/competenciaController');
+const { obtenerCompetencias, guardarCompetenciasEstudiante, obtenerCompetenciasDeEstudiante } = require('../controllers/competenciaController');
 
-// Cuando alguien haga un GET a esta ruta, llamamos al cocinero (controlador)
+// Cuando alguien haga un GET a esta ruta, se llama al controlador
 router.get('/', obtenerCompetencias);
 
-// POST: Para enviarle datos al servidor y que los guarde
+// envia los datos al servidor y que los guarde
 router.post('/guardar', guardarCompetenciasEstudiante);
+
+router.get('/estudiante/:id', obtenerCompetenciasDeEstudiante);
 
 module.exports = router;

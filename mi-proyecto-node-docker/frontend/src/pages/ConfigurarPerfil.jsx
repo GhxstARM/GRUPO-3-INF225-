@@ -6,24 +6,29 @@ export default function ConfigurarPerfil() {
   const [seleccionadas, setSeleccionadas] = useState([]);
   const navigate = useNavigate();
   
-  // Rescatamos los datos del usuario que guardamos en el Login
+  
   const usuarioLocal = JSON.parse(localStorage.getItem('usuario'));
 
   useEffect(() => {
-    // Al cargar la página, pedimos el menú de competencias
+    
     const cargarCompetencias = async () => {
-      const response = await fetch('/api/competencias');
-      const data = await response.json();
-      setCompetencias(data);
+      try {
+        const response = await fetch('/api/competencias');
+        const data = await response.json();
+        setCompetencias(data);
+      } catch (error) {
+        console.error("Error cargando competencias:", error);
+      }
     };
     cargarCompetencias();
   }, []);
 
+
   const handleCheckboxChange = (id) => {
     if (seleccionadas.includes(id)) {
-      setSeleccionadas(seleccionadas.filter(comp_id => comp_id !== id)); // Quitar
+      setSeleccionadas(seleccionadas.filter(comp_id => comp_id !== id)); 
     } else {
-      setSeleccionadas([...seleccionadas, id]); // Agregar
+      setSeleccionadas([...seleccionadas, id]); 
     }
   };
 
@@ -42,12 +47,12 @@ export default function ConfigurarPerfil() {
       });
 
       if (response.ok) {
-        // Actualizamos nuestro usuario guardado para que ahora diga que SÍ está configurado
+        
         usuarioLocal.perfil_configurado = true;
         localStorage.setItem('usuario', JSON.stringify(usuarioLocal));
         
         alert('¡Perfil configurado con éxito!');
-        navigate('/login'); // O envíalo a un Dashboard cuando lo tengan
+        navigate('/perfil'); 
       }
     } catch (error) {
       console.error('Error guardando perfil:', error);

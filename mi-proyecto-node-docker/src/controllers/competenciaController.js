@@ -1,10 +1,10 @@
-const pool = require('../../db'); // Importamos la conexión a la base de datos
+const pool = require('../../db'); 
 
 const obtenerCompetencias = async (req, res) => {
   try {
-    // Le pedimos a PostgreSQL todas las competencias
+    
     const result = await pool.query('SELECT * FROM competencias');
-    // Se las enviamos de vuelta al frontend (React) en formato JSON
+    
     res.json(result.rows);
   } catch (err) {
     console.error("Error obteniendo competencias:", err);
@@ -13,16 +13,16 @@ const obtenerCompetencias = async (req, res) => {
 };
 
 
-// NUEVA Función para GUARDAR (POST)
+ 
 const guardarCompetenciasEstudiante = async (req, res) => {
-  // req.body es la "caja" donde el frontend nos manda los datos
+  
   const { estudiante_id, competencias_ids } = req.body;
 
   try {
-    // 1. Borramos las competencias anteriores del estudiante (Cubre el Criterio 2 de edición)
+    
     await pool.query('DELETE FROM estudiante_competencia WHERE estudiante_id = $1', [estudiante_id]);
 
-    // 2. Insertamos las nuevas competencias que eligió
+    
     for (let comp_id of competencias_ids) {
       await pool.query(
         'INSERT INTO estudiante_competencia (estudiante_id, competencia_id) VALUES ($1, $2)',
@@ -30,10 +30,10 @@ const guardarCompetenciasEstudiante = async (req, res) => {
       );
     }
 
-    // 3. Marcamos su perfil como configurado (Cubre el Criterio 1 del primer inicio de sesión)
+    
     await pool.query('UPDATE estudiantes SET perfil_configurado = TRUE WHERE id = $1', [estudiante_id]);
 
-    // Le respondemos al frontend que todo salió bien
+    
     res.status(200).json({ mensaje: 'Perfil y competencias guardadas correctamente' });
 
   } catch (err) {
@@ -42,7 +42,28 @@ const guardarCompetenciasEstudiante = async (req, res) => {
   }
 };
 
+const obtenerCompetenciasDeEstudiante = async (req, res) => {
+  try {
+    const estudianteId = req.params.id; 
+    const query = `
+      SELECT c.id, c.nombre, c.categoria 
+      FROM competencias c
+      JOIN estudiante_competencia ec ON c.id = ec.competencia_id
+      WHERE ec.estudiante_id = $1
+    `;
+    
+    const result = await pool.query(query, [estudianteId]);
+    
+    res.json(result.rows);
+  } catch (error) {
+    console.error("Error al obtener las competencias del estudiante:", error);
+    res.status(500).json({ error: "Error del servidor al buscar competencias" });
+  }
+};
+
+
 module.exports = {
   obtenerCompetencias,
-  guardarCompetenciasEstudiante
+  guardarCompetenciasEstudiante,
+  obtenerCompetenciasDeEstudiante
 };
