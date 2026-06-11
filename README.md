@@ -20,3 +20,7 @@ Puede acceder a la Wiki del repositorio mediante el siguiente [enlace](https://g
 
 
 Por ahora ninguno.
+
+## Levantamiento proyecto y conexión a BD.
+
+[Levantamiento](https://gitlab.inf.utfsm.cl/inf236-2026-1/inf236-sj-05/-/blob/main/mi-proyecto-node-docker/README.md?ref_type=heads)
