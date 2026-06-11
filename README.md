@@ -13,7 +13,7 @@ Este es el repositorio del Grupo 5, cuyos integrantes son:
 ## Wiki
 
 
-Puede acceder a la Wiki del repositorio mediante el siguiente [enlace](https://gitlab.inf.utfsm.cl/inf236-2026-1/inf236-sj-05/-/wikis/home)
+- [Enlace hacia Wiki del repositorio.](https://gitlab.inf.utfsm.cl/inf236-2026-1/inf236-sj-05/-/wikis/home)
 
 
 ## Aspectos técnicos relevantes
