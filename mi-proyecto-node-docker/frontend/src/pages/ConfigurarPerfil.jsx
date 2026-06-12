@@ -4,27 +4,32 @@ import { useNavigate } from 'react-router-dom';
 export default function ConfigurarPerfil() {
   const [competencias, setCompetencias] = useState([]);
   const [seleccionadas, setSeleccionadas] = useState([]);
+  const [error, setError] = useState('');
   const navigate = useNavigate();
-  
   
   const usuarioLocal = JSON.parse(localStorage.getItem('usuario'));
 
   useEffect(() => {
-    
-    const cargarCompetencias = async () => {
+    const cargarDatos = async () => {
       try {
-        const response = await fetch('/api/competencias');
-        const data = await response.json();
-        setCompetencias(data);
+        const resComp = await fetch('/api/competencias');
+        const dataComp = await resComp.json();
+        setCompetencias(dataComp);
+
+        const resMisComp = await fetch(`/api/competencias/estudiante/${usuarioLocal.id}`);
+        if (resMisComp.ok) {
+          const dataMisComp = await resMisComp.json();
+          setSeleccionadas(dataMisComp.map(c => c.id));
+        }
       } catch (error) {
-        console.error("Error cargando competencias:", error);
+        console.error("Error cargando datos:", error);
       }
     };
-    cargarCompetencias();
+    cargarDatos();
   }, []);
 
-
   const handleCheckboxChange = (id) => {
+    setError('');
     if (seleccionadas.includes(id)) {
       setSeleccionadas(seleccionadas.filter(comp_id => comp_id !== id)); 
     } else {
@@ -36,22 +41,26 @@ export default function ConfigurarPerfil() {
     e.preventDefault();
     if (!usuarioLocal) return alert('No hay sesión iniciada');
 
+    // Mejora HU004: Validar al menos una competencia seleccionada
+    if (seleccionadas.length === 0) {
+      setError('Debes seleccionar al menos una competencia técnica para continuar.');
+      return;
+    }
+
     try {
       const response = await fetch('/api/competencias/guardar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          estudiante_id: usuarioLocal.estudiante_id,
+          estudiante_id: usuarioLocal.id,
           competencias_ids: seleccionadas
         })
       });
 
       if (response.ok) {
-        
         usuarioLocal.perfil_configurado = true;
         localStorage.setItem('usuario', JSON.stringify(usuarioLocal));
-        
-        alert('¡Perfil configurado con éxito!');
+        alert('¡Perfil actualizado con éxito!');
         navigate('/perfil'); 
       }
     } catch (error) {
@@ -60,27 +69,50 @@ export default function ConfigurarPerfil() {
   };
 
   return (
-    <div style={{ padding: '20px', maxWidth: '500px', margin: '0 auto' }}>
-      <h2>Hola {usuarioLocal?.nombres}, configuremos tu perfil</h2>
-      <p>Selecciona las competencias técnicas que manejas:</p>
-      
-      <form onSubmit={handleSubmit}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '20px' }}>
-          {competencias.map(comp => (
-            <label key={comp.id} style={{ cursor: 'pointer' }}>
-              <input 
-                type="checkbox" 
-                value={comp.id} 
-                onChange={() => handleCheckboxChange(comp.id)}
-              />
-              {' '}{comp.nombre} ({comp.categoria})
-            </label>
-          ))}
-        </div>
-        <button type="submit" disabled={seleccionadas.length === 0}>
-          Guardar Perfil
-        </button>
-      </form>
+    <div className="container-small">
+      <div className="card">
+        <h2 style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
+          {usuarioLocal?.perfil_configurado ? 'Modifica tu Perfil' : 'Configura tu Perfil'}
+        </h2>
+        <p style={{ textAlign: 'center', color: 'var(--text-muted)', marginBottom: '2rem' }}>
+          Hola <strong>{usuarioLocal?.nombres}</strong>, selecciona las competencias técnicas que manejas:
+        </p>
+        
+        <form onSubmit={handleSubmit}>
+          <div style={{ 
+            display: 'grid', 
+            gridTemplateColumns: '1fr 1fr', 
+            gap: '12px', 
+            marginBottom: '20px',
+            padding: '15px',
+            backgroundColor: '#f8fafc',
+            borderRadius: 'var(--radius)',
+            border: '1px solid var(--border-color)'
+          }}>
+            {competencias.map(comp => (
+              <label key={comp.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.9rem' }}>
+                <input 
+                  type="checkbox" 
+                  checked={seleccionadas.includes(comp.id)}
+                  onChange={() => handleCheckboxChange(comp.id)}
+                  style={{ width: 'auto' }}
+                />
+                {comp.nombre}
+              </label>
+            ))}
+          </div>
+
+          {error && (
+            <div style={{ color: 'var(--danger)', fontSize: '0.85rem', marginBottom: '15px', textAlign: 'center', fontWeight: '600' }}>
+              {error}
+            </div>
+          )}
+
+          <button type="submit" style={{ width: '100%' }}>
+            Finalizar Configuración
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
