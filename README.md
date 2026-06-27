@@ -25,3 +25,7 @@ Por ahora ninguno.
 
 
 - [Levantar proyecto.](https://gitlab.inf.utfsm.cl/inf236-2026-1/inf236-sj-05/-/blob/main/mi-proyecto-node-docker/README.md?ref_type=heads)
+
+## Video del sistema implementado.
+
+-[Video final.](https://drive.google.com/file/d/1DTVZN17Y7JHUxUqKU6sDvCR0mNnNZe6J/view?usp=sharing)
