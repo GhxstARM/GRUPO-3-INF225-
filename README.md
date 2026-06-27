@@ -28,4 +28,4 @@ Por ahora ninguno.
 
 ## Video del sistema implementado.
 
--[Video final.](https://drive.google.com/file/d/1DTVZN17Y7JHUxUqKU6sDvCR0mNnNZe6J/view?usp=sharing)
+- [Video final.](https://drive.google.com/file/d/1DTVZN17Y7JHUxUqKU6sDvCR0mNnNZe6J/view?usp=sharing)
